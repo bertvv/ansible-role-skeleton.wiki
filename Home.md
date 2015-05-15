@@ -9,12 +9,13 @@ So ever since starting to use Ansible, learning more about it, and acquiring exp
 In what follows, `${ANSIBLE_HOME}` refers to the Ansible configuration root directory. On a server system, this would typically be `/etc/ansible`. However, if you run Ansible from your own machine, it could be any directory.
 
 ## Contents
-* [Directory and File layout](#directory-and-file-layout)
+* [Directory layout](#directory-layout)
+* [Source code layout](#source-code-layout)
 * [Syntax](#syntax)
 * [Naming](#naming)
 * [Tasks](#tasks)
 
-## Directory and File layout
+## Directory layout
 
 - The directory layout adheres to the [Ansible Playbook Best Practices](http://docs.ansible.com/playbooks_best_practices.html).
 - All files have an appropriate extension, e.g. `.yml`, `.j2`.
@@ -30,13 +31,6 @@ In what follows, `${ANSIBLE_HOME}` refers to the Ansible configuration root dire
     # good
     ${ANSIBLE_HOME}/templates/some_file.conf.j2
     ```
-- All Yaml files start with a comment line with the file path relative to `${ANSIBLE_HOME}`, an optional comment on the purpose of the file, followed by the `---` marker
-
-    ```Yaml
-    # roles/httpd/tasks/main.yml
-    # Main playbook of the httpd role
-    ---
-    ```
 - The main playbook is called `site.yml`, and is located in `${ANSIBLE_HOME}`. `site.yml` manages the configuration of all hosts.
 - Other playbooks that are not used to manage system configuration, but rather use Ansible as an orchestration tool, are stored in a directory `${ANSIBLE_HOME}/playbooks/`.
 - Template files encode the target location in their name. In the path name, '/' is substituted with '_'
@@ -47,6 +41,34 @@ In what follows, `${ANSIBLE_HOME}` refers to the Ansible configuration root dire
     
     # good
     ${ANSIBLE_HOME}/templates/etc_httpd_conf.d_ssl.conf.j2
+    ```
+
+## Source code layout
+
+- All Yaml files start with a comment line with the file path relative to `${ANSIBLE_HOME}`, an optional comment on the purpose of the file, followed by the `---` marker
+
+    ```Yaml
+    # roles/httpd/tasks/main.yml
+    # Main playbook of the httpd role
+    ---
+    ```
+- Use two *spaces* per indentation level, no tabs.
+- Avoid trailing whitespace
+- Tasks within a role should be tagged with the name of the role
+
+    ```Yaml
+    # bad
+    - name: Ensure the service is started
+      service:
+        name: httpd
+        state: started
+
+    # good
+    - name: Ensure the service is started
+      service:
+        name: httpd
+        state: started
+      tags: httpd
     ```
 
 ## Syntax
@@ -88,19 +110,3 @@ In what follows, `${ANSIBLE_HOME}` refers to the Ansible configuration root dire
 
 ## Tasks
 
-- Tasks within a role should be tagged with the name of the role
-
-    ```Yaml
-    # bad
-    - name: Ensure the service is started
-      service:
-        name: httpd
-        state: started
-
-    # good
-    - name: Ensure the service is started
-      service:
-        name: httpd
-        state: started
-      tags: httpd
-    ```
