@@ -6,6 +6,8 @@ However, in a larger code base, consistency has its merits. "There is more than 
 
 So ever since starting to use Ansible, learning more about it, and acquiring experience in writing playbooks, I gathered a few 'best practices' that I will enumerate here. So, this is an opinionated list, and I'm not trying to impose it on anyone. I do hope it's of some value to someone, though, and feedback is greatly appreciated.
 
+In what follows, `${ANSIBLE_HOME}` refers to the Ansible configuration root directory. On a server system, this would typically be `/etc/ansible`. However, if you run Ansible from your own machine, it could be any directory.
+
 ## File layout
 
 - The directory layout adheres to the [Ansible Playbook Best Practices](http://docs.ansible.com/playbooks_best_practices.html).
@@ -13,35 +15,37 @@ So ever since starting to use Ansible, learning more about it, and acquiring exp
 
     ```
     # bad
-    group_vars/all
-    templates/some_file.conf
-
+    ${ANSIBLE_HOME}/group_vars/all
     # good
-    group_vars/all.yml
-    templates/some_file.conf.j2
+    ${ANSIBLE_HOME}/group_vars/all.yml
+
+    # bad
+    ${ANSIBLE_HOME}/templates/some_file.conf
+    # good
+    ${ANSIBLE_HOME}/templates/some_file.conf.j2
     ```
-- All Yaml files start with a comment line with the file path relative to the Ansible configuration root directory, an optional comment on the purpose of the file, followed by the `---` marker
+- All Yaml files start with a comment line with the file path relative to `${ANSIBLE_HOME}`, an optional comment on the purpose of the file, followed by the `---` marker
 
     ```Yaml
     # roles/httpd/tasks/main.yml
     # Main playbook of the httpd role
     ---
     ```
-- The main playbook is called `site.yml`, and is located in hte Ansible configuration root directory. `site.yml` manages the configuration of all hosts.
-- Other playbooks that are not used to manage system configuration, but rather use Ansible as an orchestration tool, are stored in a directory `playbooks/`.
+- The main playbook is called `site.yml`, and is located in `${ANSIBLE_HOME}`. `site.yml` manages the configuration of all hosts.
+- Other playbooks that are not used to manage system configuration, but rather use Ansible as an orchestration tool, are stored in a directory `${ANSIBLE_HOME}/playbooks/`.
 - Template files encode the target location in their name. In the path name, '/' is substituted with '_'
 
     ```Yaml
     # bad
-    templates/ssl.conf.j2
+    ${ANSIBLE_HOME}/templates/ssl.conf.j2
     
     # good
-    templates/etc_httpd_conf.d_ssl.conf.j2
+    ${ANSIBLE_HOME}/templates/etc_httpd_conf.d_ssl.conf.j2
     ```
 
 ## Syntax
 
-- Playbooks are written in valid Yaml instead of the default Ansible `key=value` notation. Ansible's `key=value` notation confuses text editors and really long lines (which are common) become hard to read.
+- Playbooks are written in valid Yaml instead of the default Ansible `key=value` notation. Ansible's `key=value` notation confuses text editors (syntax colouring) and really long lines (which are common) become hard to read.
 
     ```Yaml
     # bad
@@ -62,11 +66,12 @@ So ever since starting to use Ansible, learning more about it, and acquiring exp
       notify: restart httpd
       tags: httpd
     ```
+- Don't use quotes, unless you have to
+- Prefer single quotes over double quotes
 
 ## Naming
 
-- All role variables should start with the name of the role, followed by an underscore
-
+- All role variables should start with the name of the role, followed by an underscore. This avoids name conflicts with variables defined in other roles.
     ```Yaml
     # bad
     port_number: 80
@@ -93,4 +98,3 @@ So ever since starting to use Ansible, learning more about it, and acquiring exp
         state: started
       tags: httpd
     ```
-
