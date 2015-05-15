@@ -6,9 +6,9 @@ However, in a larger code base, consistency has its merits. "There is more than 
 
 So ever since starting to use Ansible, learning more about it, and acquiring experience in writing playbooks, I gathered a few 'best practices' that I will enumerate here. So, this is an opinionated list, and I'm not trying to impose it on anyone. I do hope it's of some value to someone, though, and feedback is greatly appreciated.
 
-## File layout
+# File layout
 
-- The project layout adheres to the [Ansible Playbook Best Practices](http://docs.ansible.com/playbooks_best_practices.html).
+- The directory layout adheres to the [Ansible Playbook Best Practices](http://docs.ansible.com/playbooks_best_practices.html).
 - All files have an appropriate extension, e.g. `.yml`, `.j2`.
 
     ```
@@ -30,7 +30,7 @@ So ever since starting to use Ansible, learning more about it, and acquiring exp
 
 ## Syntax
 
-- Playbooks are written in valid Yaml instead of the default Ansible `key=value` notation. Ansible's `key=value` notation confuses text editors and really long lines (which is not uncommon) become harder to read.
+- Playbooks are written in valid Yaml instead of the default Ansible `key=value` notation. Ansible's `key=value` notation confuses text editors and really long lines (which are common) become hard to read.
 
     ```Yaml
     # bad
@@ -51,3 +51,35 @@ So ever since starting to use Ansible, learning more about it, and acquiring exp
       notify: restart httpd
       tags: httpd
     ```
+
+# Naming
+
+- All role variables should start with the name of the role, followed by an underscore
+
+    ```Yaml
+    # bad
+    port_number: 80
+
+    # good
+    httpd_port: 80
+    ```
+
+# Tasks
+
+- Tasks within a role should be tagged with the name of the role
+
+    ```Yaml
+    # bad
+    - name: Ensure the service is started
+      service:
+        name: httpd
+        state: started
+
+    # good
+    - name: Ensure the service is started
+      service:
+        name: httpd
+        state: started
+      tags: httpd
+    ```
+
