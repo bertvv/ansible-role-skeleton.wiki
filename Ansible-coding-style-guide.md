@@ -27,6 +27,15 @@ So ever since starting to use Ansible, learning more about it, and acquiring exp
     # Main playbook of the httpd role
     ---
     ```
+- Template files encode the target location in their name. In the path name, '/' is substituted with '_'
+
+    ```Yaml
+    # bad
+    templates/ssl.conf.j2
+    
+    # good
+    templates/etc_httpd_conf.d_ssl.conf.j2
+    ```
 
 ## Syntax
 
