@@ -27,6 +27,8 @@ So ever since starting to use Ansible, learning more about it, and acquiring exp
     # Main playbook of the httpd role
     ---
     ```
+- The main playbook is called `site.yml`, and is located in hte Ansible configuration root directory. `site.yml` manages the configuration of all hosts.
+- Other playbooks that are not used to manage system configuration, but rather use Ansible as an orchestration tool, are stored in a directory `playbooks/`.
 - Template files encode the target location in their name. In the path name, '/' is substituted with '_'
 
     ```Yaml
