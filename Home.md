@@ -13,7 +13,6 @@ In what follows, `${ANSIBLE_HOME}` refers to the Ansible configuration root dire
 * [Source code layout](#source-code-layout)
 * [Syntax](#syntax)
 * [Naming](#naming)
-* [Tasks](#tasks)
 
 ## Directory layout
 
@@ -107,6 +106,3 @@ In what follows, `${ANSIBLE_HOME}` refers to the Ansible configuration root dire
     # good
     httpd_port: 80
     ```
-
-## Tasks
-
