@@ -8,6 +8,7 @@ So ever since starting to use Ansible, learning more about it, and acquiring exp
 
 In what follows, `${ANSIBLE_HOME}` refers to the Ansible configuration root directory. On a server system, this would typically be `/etc/ansible`. However, if you run Ansible from your own machine, it could be any directory.
 
+## Contents
 * [Directory and File layout](#directory-and-file-layout)
 * [Syntax](#syntax)
 * [Naming](#naming)
