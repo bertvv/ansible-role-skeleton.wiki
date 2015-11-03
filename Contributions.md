@@ -18,7 +18,5 @@ However, you will the process of merging your contribution considerably easier.
 
     ```Markdown
     Contributions by:
-    - The Octocat (@octocat)
+    - The Octocat ([@octocat](https://github.com/octocat))
     ```
-
-@octocat
