@@ -12,7 +12,7 @@ In what follows, `${ANSIBLE_HOME}` refers to the Ansible configuration root dire
 * [Directory layout](#directory-layout)
 * [Source code layout](#source-code-layout)
 * [Syntax](#syntax)
-* [Naming](#naming)
+* [Variables](#variables)
 
 ## Directory layout
 
@@ -96,13 +96,28 @@ In what follows, `${ANSIBLE_HOME}` refers to the Ansible configuration root dire
 - Don't use quotes, unless you have to
 - Prefer single quotes over double quotes
 
-## Naming
+## Variables
 
 - All role variables should start with the name of the role, followed by an underscore. This avoids name conflicts with variables defined in other roles.
+
     ```Yaml
     # bad
     port_number: 80
 
     # good
     httpd_port: 80
+    ```
+
+- Variable defaults should not be specified in templates, but in `defaults/main.yml`
+
+    ```Yaml
+    # bad (templates/some_template.j2)
+    listen-port={{ role_listen_port|default('1234') }}
+
+    # good
+    # templates/some_template.j2:
+    listen-port={{ role_listen_port }}
+    
+    # defaults/main.yml
+    role_listen_port: 1234
     ```
