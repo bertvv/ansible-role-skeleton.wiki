@@ -108,7 +108,7 @@ In what follows, `${ANSIBLE_HOME}` refers to the Ansible configuration root dire
     httpd_port: 80
     ```
 
-- Variable defaults should not be specified in templates, but in `defaults/main.yml`
+- Variable defaults should not be specified in templates, but in `defaults/main.yml`. This makes the template more readable (less clutter). It is also more consistent to put all default values for role variables in a single place.
 
     ```Yaml
     # bad (templates/some_template.j2)
